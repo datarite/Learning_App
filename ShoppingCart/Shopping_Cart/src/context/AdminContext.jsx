@@ -47,6 +47,20 @@ function AdminProvider({children}) {
       image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=150&auto=format&fit=crop"
     }
   ]);
+    
+const updateQuantity = (id, amount) => {
+    setCartItems(prevItems => 
+        prevItems.map(item => 
+            item.id === id ?
+            {... item, quantity: Math.max(1, item.quantity + amount)} : item
+        )
+    )
+  }
+
+
+    const removeItem = (id) => {
+    setCartItems(prevItems => prevItems.filter(item => item.id !== id));
+  }
 
     const handleLogin = async(userEmail, userPassword) => {
         const result = await LoginPromise(userEmail, userPassword);
@@ -56,23 +70,9 @@ function AdminProvider({children}) {
         sessionStorage.setItem("isLoggedIn", "true");
     }
 
-    
-    const addToCart = (product) => {
-        setCartItems((prevItems) => {
-        const existingItems = prevItems.find(item => item.id === product.id && item.size === product.size);
-        if(existingItems){
-            return prevItems.map(item => item.id === product.id && item.size === product.size ? 
-                { ...item, quantity: item.quantity + 1 }
-                        : item
-            );
-        }
-        return [...prevItems, { ...product, quantity: 1 }];
-        })
-    }
-
 
     return(
-        <AdminContext.Provider value={{email, isLoggedIn, handleLogin}}>
+        <AdminContext.Provider value={{email, isLoggedIn, handleLogin, cartItems, updateQuantity, removeItem}}>
             {children}
         </AdminContext.Provider>
     )

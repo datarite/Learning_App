@@ -4,53 +4,14 @@ import { useNavigate } from "react-router-dom";
 
 
 function ShoppingCart() {
-    const { isLoggedIn } = useContext(AdminContext);
+    const { isLoggedIn,cartItems, updateQuantity, removeItem } = useContext(AdminContext);
     const navigate  = useNavigate();
 
-    const [cartItems, setCartItems] = useState([
-    {
-      id: "4553458120",
-      name: "Beige Casual Shirt for Women",
-      size: "L",
-      quantity: 1,
-      price: 50.00,
-      image: "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcScfIReQmsu_U0ykeTjL2pi8cWBMHFba_hrX12A8laIqBilCFAqdaJLcrV7281YDq3Jv9974gll9ogG9THTX0gVcxeqeWqImAx2oNxd"
-    },
-    {
-      id: "8953458747",
-      name: "Blue T-shirt for Men",
-      size: "M",
-      quantity: 2,
-      price: 50.00,
-      image: "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRnpJed4ALsOjDzPylKZTCV6mEHZzBLWyVAyUjQS6qCtPekAoBBcdHokFc9SPkwdxmNTd2kt9r04yK9AFt6KhzWGs8agsJifK-tNe0cAQ"
-    },
-    {
-      id: "2011458796",
-      name: "Blue Shirt for Men",
-      size: "XL",
-      quantity: 2,
-      price: 50.00,
-      image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=150&auto=format&fit=crop"
-    }
-  ]);
-    
-const updateQuantity = (id, amount) => {
-    setCartItems(prevItems => 
-        prevItems.map(item => 
-            item.id === id ?
-            {... item, quantity: Math.max(1, item.quantity + amount)} : item
-        )
-    )
-  }
-
-
-    const removeItem = (id) => {
-    setCartItems(prevItems => prevItems.filter(item => item.id !== id));
-  }
 
   const cartSubtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
   const handleCheckout = () => {
+    
     if(isLoggedIn){
         navigate("/checkout")
     }

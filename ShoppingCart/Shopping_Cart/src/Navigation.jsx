@@ -3,7 +3,7 @@ import Login from './components/Login';
 import {AdminContext} from './context/AdminContext';
 import { useContext } from 'react';
 import ShoppingCart from './components/ShoppingCart';
-import CheckingOut from './components/Checkout';
+import CheckOut from './components/Checkout';
 function Navigator() {
     const { isLoggedIn } = useContext(AdminContext);
     return(
@@ -19,7 +19,7 @@ function Navigator() {
         <Routes>
             <Route path="/" element={<Login/>}/>
             <Route path="/shoppingcart" element={<ShoppingCart/>}/>
-            <Route path="/checkout" element={ isLoggedIn ? <CheckingOut/> : <Navigate to= "/"/>}/>
+            <Route path="/checkout" element={ isLoggedIn ? <CheckOut/> : <Navigate to= "/"/>}/>
         </Routes>
         </>
     )
