@@ -1,4 +1,4 @@
-import { useState, useContext } from "react";
+import { useState, useContext, forwardRef } from "react";
 import { AdminContext } from "../context/AdminContext";
 
 function CheckOut() {
@@ -9,6 +9,8 @@ function CheckOut() {
     const [ formData, setFormData ] = useState({
         firstname: "",
         lastname: "",
+        email: "",
+        phoneno: "",
         address: "",
         city: "",
         postCode: "",
@@ -26,6 +28,10 @@ const handleInputChange = (e) => {
 
 const handleSubmit = (e) => {
     e.preventDefault();
+    if(!formData.firstname?.trim() || !formData.address?.trim()){
+        alert("Please Enter Your Details!");
+        return;
+    }
     const orderPayload = {
             receiveMethod,
             subtotalPaid: calculateSubtotal(),
@@ -33,7 +39,18 @@ const handleSubmit = (e) => {
         };
         console.log("Processing Order Payment:", orderPayload);
         alert(`Payment of $${orderPayload.subtotalPaid.toFixed(2)} processed successfully for ${formData.firstname}!`);
-}
+        setFormData({
+            firstname: "",
+            lastname: "",
+            email: "",
+            phoneno: "",
+            address: "",
+            city: "",
+            postCode: "",
+            state: "",
+            country: ""
+        });
+    }
 
     return(
         <>
@@ -68,6 +85,26 @@ const handleSubmit = (e) => {
                 name="lastname"
                 placeholder="Last Name"
                 value={formData.lastname}
+                onChange={handleInputChange}
+                className="form-control py-2 px-3 border border-secondary-subtle rounded-3 text-dark shadow-none fs-6"
+                required/>
+            </div>
+            <div className="col-md-6">
+            <input
+                type="text"
+                name="email"
+                placeholder="Email"
+                value={formData.email}
+                onChange={handleInputChange}
+                className="form-control py-2 px-3 border border-secondary-subtle rounded-3 text-dark shadow-none fs-6"
+                required/>
+            </div>
+            <div className="col-md-6">
+            <input
+                type="text"
+                name="phoneno"
+                placeholder="Phone No"
+                value={formData.phoneno}
                 onChange={handleInputChange}
                 className="form-control py-2 px-3 border border-secondary-subtle rounded-3 text-dark shadow-none fs-6"
                 required/>

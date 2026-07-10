@@ -8,13 +8,18 @@ function Navigator() {
     const { isLoggedIn } = useContext(AdminContext);
     return(
         <>
-        {isLoggedIn && (
+        
             <nav className="p-3 bg-white shadow-sm mb-4" style={{ fontSize: "18px" }}>
+        
             <Link to="/" className="text-decoration-none me-2">Login</Link> | {""}
+        
             <Link to="/shoppingcart" className="text-decoration-none ms-2">Shopping Cart</Link> | {""}
+        {isLoggedIn && (
             <Link to="/checkout">Checkout</Link>
-        </nav>
         )}
+            
+        </nav>
+       
         
         <Routes>
             <Route path="/" element={<Login/>}/>

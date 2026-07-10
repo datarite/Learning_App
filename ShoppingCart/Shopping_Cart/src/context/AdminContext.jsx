@@ -45,6 +45,14 @@ function AdminProvider({children}) {
       quantity: 2,
       price: 50.00,
       image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=150&auto=format&fit=crop"
+    },
+    {
+      id: "3438569015",
+      name: "Printed T-Shirt for Boys",
+      size: "26",
+      quantity: 1,
+      price: 100.00,
+      image: "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQvMtfaSWSbtpWqmiV3yaWvIfxZY7PVBr5MriGBiQ1jJc0-QJxWC4kbZ7L7XfTqrCW4oFKL6CHQH7wgeWcw_yV4FW27J5W4VBQRHtqj12tMuPmVVrDJCX1XmQ"
     }
   ]);
     
@@ -52,7 +60,7 @@ const updateQuantity = (id, amount) => {
     setCartItems(prevItems => 
         prevItems.map(item => 
             item.id === id ?
-            {... item, quantity: Math.max(1, item.quantity + amount)} : item
+            {... item, quantity: Math.max(0, item.quantity + amount)} : item
         )
     )
   }

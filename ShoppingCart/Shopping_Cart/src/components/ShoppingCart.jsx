@@ -20,7 +20,7 @@ function ShoppingCart() {
           alert ("Please login to your account to complete checkout!"); 
     }
   }
-    return(
+    return( 
         <>
         <div className="container py-5 bg-white">
             <h2 className="text-center fw-bold" style= {{fontSize: "2rem"}}>
